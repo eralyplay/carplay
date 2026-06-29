@@ -13,10 +13,10 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    height: 100vh;
     overflow: hidden;
 }
 
-/* Главный контейнер-телевизор */
 .tv-container {
     position: relative;
     width: 100%;
@@ -27,7 +27,6 @@ body {
     flex-direction: column;
 }
 
-/* Настройки экранов */
 .screen {
     position: absolute;
     width: 100%;
@@ -36,11 +35,11 @@ body {
     justify-content: center;
     align-items: center;
     opacity: 0;
-    transform: scale(0.96);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: scale(0.98);
+    transition: opacity 0.25s ease, transform 0.25s ease;
     pointer-events: none;
-    padding: 15px;
-    padding-bottom: 90px; /* Отступ под нижнее меню */
+    padding: 10px;
+    padding-bottom: 75px; /* Отступ строго под меню */
 }
 
 .screen.active {
@@ -49,197 +48,209 @@ body {
     pointer-events: auto;
 }
 
-/* СЕТКА ДЛЯ МОБИЛЬНЫХ (ПО УМОЛЧАНИЮ) */
+/* =======================================================
+   📱 ИДЕАЛЬНЫЙ СЖАТЫЙ ИНТЕРФЕЙС ПОД СМАРТФОНЫ (По умолчанию)
+   ======================================================= */
 .main-screen-layout {
     display: flex;
-    flex-direction: column; /* Элементы ложатся друг под друга */
+    flex-direction: column;
     width: 100%;
     height: 100%;
-    gap: 15px;
-    overflow-y: auto; /* На случай очень маленьких экранов */
+    gap: 8px; /* Минимальные зазоры */
+    justify-content: space-between;
 }
 
 .info-panel {
     display: flex;
-    flex-direction: row; /* На телефоне часы, скорость и погода встают в ряд */
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    background: rgba(0, 0, 0, 0.2);
-    padding: 10px;
-    border-radius: 16px;
-    border: 1px solid rgba(0, 255, 234, 0.1);
+    background: rgba(0, 0, 0, 0.25);
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 234, 0.15);
+    height: 60px; /* Фиксированная высота */
 }
 
 .nav-panel-map {
     width: 100%;
-    flex: 1; /* Карта забирает всё оставшееся пространство */
-    min-height: 250px;
-    border-radius: 20px;
+    flex: 1; /* Забирает весь остаток высоты */
+    border-radius: 16px;
     overflow: hidden;
     border: 2px solid #00ffea;
-    box-shadow: 0 0 15px rgba(0, 255, 234, 0.15);
+    box-shadow: 0 0 10px rgba(0, 255, 234, 0.2);
 }
 
 #map { width: 100%; height: 100%; }
-.leaflet-layer { filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%) saturate(160%); }
 
-/* Виджеты внутри панелей */
-.weather-widget {
+/* МИНИ ПЛЕЕР НА ГЛАВНОЙ */
+.mini-player {
+    width: 100%;
+    height: 55px;
+    background: rgba(3, 21, 28, 0.85);
+    border: 1px solid rgba(0, 255, 234, 0.3);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    gap: 10px;
+    box-shadow: 0 0 10px rgba(0,255,234,0.1);
+}
+
+#mini-art {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid #00ffea;
+}
+
+.mini-info {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    color: #fff;
-    font-size: 0.85rem;
+    flex: 1;
+    min-width: 0;
 }
-.weather-widget i { color: #00ffea; text-shadow: 0 0 8px #00ffea; font-size: 1.1rem; }
-#weather-temp { font-family: 'Orbitron', sans-serif; font-weight: 700; margin-top: 2px; }
+
+#mini-title { color: #fff; font-size: 0.85rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#mini-artist { color: #00ffea; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.mini-controls { display: flex; align-items: center; gap: 14px; padding-right: 5px; }
+.mini-controls button { background: none; border: none; color: #fff; font-size: 1rem; cursor: pointer; }
+.mini-controls button:active { color: #00ffea; }
+
+/* Элементы виджетов (Сжатые под мобилку) */
+.weather-widget { color: #fff; font-size: 0.8rem; display: flex; align-items: center; gap: 4px; }
+.weather-widget i { color: #00ffea; }
+#weather-temp { font-family: 'Orbitron', sans-serif; font-weight: 700; }
 
 .speedometer-widget {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 90px;
-    height: 90px;
-    background: rgba(0, 255, 234, 0.03);
-    border: 2px dashed #00ffea;
+    width: 65px;
+    height: 65px;
+    background: rgba(0,0,0,0.2);
+    border: 1.5px dashed #00ffea;
     border-radius: 50%;
-    box-shadow: 0 0 10px rgba(0, 255, 234, 0.1);
 }
-.speed-value { font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 700; color: #00ffea; text-shadow: 0 0 10px rgba(0, 255, 234, 0.5); line-height: 1; }
-.speed-unit { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; color: rgba(255, 255, 255, 0.4); }
+.speed-value { font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 700; color: #00ffea; }
+.speed-unit { font-size: 0.5rem; color: rgba(255,255,255,0.4); margin-top: -2px; }
 
-.clock-container { text-align: right; color: #ffffff; }
-.time { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 700; line-height: 1; }
-.ampm { font-size: 0.75rem; color: #00ffea; }
-.date { font-size: 0.8rem; color: rgba(255, 255, 255, 0.5); margin-top: 4px; }
+.clock-container { text-align: right; color: #fff; }
+.time { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 700; }
+.ampm { font-size: 0.65rem; color: #00ffea; }
+.date { font-size: 0.7rem; color: rgba(255, 255, 255, 0.5); }
 
 /* Панели (Списки и Плеер) */
 .glass-panel {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(0, 255, 234, 0.2);
-    border-radius: 24px;
+    border-radius: 20px;
     width: 100%;
     height: 100%;
-    padding: 15px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
 }
 
-.list-header { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 12px; border-bottom: 1px solid rgba(0, 255, 234, 0.15); padding-bottom: 8px; }
-.panel-title { color: #fff; font-size: 1.1rem; }
-.panel-title .count { color: #00ffea; }
-.btn-add-music { background: rgba(0, 255, 234, 0.15); border: 1px solid #00ffea; color: #fff; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; font-weight: 500; }
+.list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(0, 255, 234, 0.15); padding-bottom: 6px; }
+.panel-title { color: #fff; font-size: 1rem; }
+.btn-add-music { background: rgba(0, 255, 234, 0.15); border: 1px solid #00ffea; color: #fff; padding: 4px 10px; border-radius: 15px; font-size: 0.75rem; }
 
 .song-list { width: 100%; overflow-y: auto; list-style: none; flex: 1; }
-.song-item { display: flex; align-items: center; gap: 12px; padding: 8px; color: #fff; background: rgba(255,255,255,0.02); margin-bottom: 6px; border-radius: 10px; cursor: pointer; border: 1px solid transparent; }
-.song-item-art { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; background: #06343e; }
-.song-item-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.song-item-title { font-weight: 500; font-size: 0.9rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.song-item-artist { font-size: 0.75rem; color: #00ffea; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song-item { display: flex; align-items: center; gap: 10px; padding: 6px; color: #fff; background: rgba(255,255,255,0.02); margin-bottom: 4px; border-radius: 8px; font-size: 0.85rem; }
+.song-item-art { width: 35px; height: 35px; border-radius: 6px; object-fit: cover; }
 .song-item.playing { background: rgba(0, 255, 234, 0.08); border-color: rgba(0, 255, 234, 0.3); }
 
-/* Элементы плеера */
-.player-panel { justify-content: space-between; align-items: center; }
-.album-art { width: 160px; height: 160px; border-radius: 16px; overflow: hidden; border: 2px solid #00ffea; box-shadow: 0 0 15px rgba(0, 255, 234, 0.2); }
+/* Полный экран музыки */
+.player-panel { justify-content: space-around; align-items: center; }
+.album-art { width: 140px; height: 140px; border-radius: 14px; overflow: hidden; border: 2px solid #00ffea; }
 .album-art img { width: 100%; height: 100%; object-fit: cover; }
-.track-info { text-align: center; color: #fff; margin: 5px 0; width: 100%; }
-.track-info h3 { font-size: 1.1rem; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.track-info p { color: #00ffea; font-size: 0.85rem; }
+.track-info { text-align: center; color: #fff; }
+.track-info h3 { font-size: 1rem; }
+.track-info p { color: #00ffea; font-size: 0.8rem; }
 
-.progress-container { display: flex; width: 100%; align-items: center; justify-content: space-between; color: rgba(255,255,255,0.4); font-size: 0.75rem; }
-.progress-bar-wrapper { flex: 1; margin: 0 10px; }
-.progress-container input[type="range"] { -webkit-appearance: none; width: 100%; background: rgba(255, 255, 255, 0.1); height: 4px; border-radius: 2px; outline: none; }
-.progress-container input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #00ffea; box-shadow: 0 0 8px #00ffea; cursor: pointer; }
+.progress-container { display: flex; width: 100%; align-items: center; color: rgba(255,255,255,0.4); font-size: 0.7rem; }
+.progress-bar-wrapper { flex: 1; margin: 0 8px; }
+.progress-container input[type="range"] { -webkit-appearance: none; width: 100%; background: rgba(255, 255, 255, 0.1); height: 3px; outline: none; }
+.progress-container input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #00ffea; }
 
-.player-controls { display: flex; align-items: center; gap: 24px; }
-.player-controls button { background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer; }
-.player-controls .play-pause { font-size: 1.6rem; background: rgba(0, 255, 234, 0.1); width: 55px; height: 55px; border-radius: 50%; border: 1px solid #00ffea; display: flex; justify-content: center; align-items: center; }
+.player-controls { display: flex; align-items: center; gap: 20px; }
+.player-controls button { background: none; border: none; color: #fff; font-size: 1.2rem; }
+.player-controls .play-pause { background: rgba(0, 255, 234, 0.1); width: 45px; height: 45px; border-radius: 50%; border: 1px solid #00ffea; display: flex; justify-content: center; align-items: center; }
 
-/* Навигация снизу */
+/* Нижний навигатор (Зафиксирован, компактный) */
 .bottom-nav {
     position: absolute;
-    bottom: 15px;
+    bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
     background: rgba(3, 21, 28, 0.95);
     border: 1px solid #00ffea;
-    box-shadow: 0 0 15px rgba(0, 255, 234, 0.25);
+    box-shadow: 0 0 15px rgba(0, 255, 234, 0.2);
     border-radius: 50px;
-    padding: 2px;
+    padding: 1px;
     z-index: 1000;
-    width: 92%;
-    max-width: 480px;
+    width: 94%;
+    max-width: 420px;
+    height: 50px;
 }
-.nav-item { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; color: rgba(255,255,255,0.5); cursor: pointer; border-radius: 40px; font-size: 0.85rem; font-weight: 500; }
+.nav-item { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px; color: rgba(255,255,255,0.5); cursor: pointer; border-radius: 40px; font-size: 0.8rem; font-weight: 500; }
 .nav-item.active { color: #fff; background: rgba(0, 255, 234, 0.15); }
-.nav-divider { width: 1px; height: 16px; background: rgba(0, 255, 234, 0.15); }
+.nav-divider { width: 1px; height: 12px; background: rgba(0, 255, 234, 0.2); }
 .leaflet-control-attribution { display: none !important; }
 
-
 /* =======================================================
-   ⚡️ МОЩНЫЙ ПЕРЕКЛЮЧАТЕЛЬ НА ДИЗАЙН ПК И ПЛАНШЕТОВ (Ширина от 768px)
+   🖥 РОСКОШНЫЙ ШИРОКИЙ ЭКРАН ДЛЯ ПК И ПЛАНШЕТОВ
    ======================================================= */
 @media (min-width: 768px) {
     .tv-container {
         max-width: 1024px;
         max-height: 550px;
         border-radius: 24px;
-        border: 2px solid rgba(0, 255, 234, 0.15);
-        box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+        border: 2px solid rgba(0, 255, 234, 0.2);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
     }
 
-    .screen {
-        padding: 25px;
-        padding-bottom: 95px;
-    }
+    .screen { padding: 20px; padding-bottom: 85px; }
 
-    /* На ПК элементы становятся в ряд слева направо */
     .main-screen-layout {
-        flex-direction: row;
-        overflow: hidden;
+        flex-direction: row; /* На ПК раскладываем в линию */
+        flex-wrap: wrap;
     }
 
     .info-panel {
-        flex: 1;
-        flex-direction: column; /* Элементы внутри инфопанели на ПК снова идут сверху вниз */
-        justify-content: space-between;
-        height: 100%;
+        width: 35%;
+        height: calc(100% - 65px);
+        flex-direction: column;
+        justify-content: space-around;
         background: transparent;
         border: none;
-        padding: 10px 0;
     }
 
     .nav-panel-map {
-        flex: 1.4;
-        height: 100%;
+        width: 63%;
+        height: calc(100% - 65px);
     }
 
-    /* Увеличиваем элементы под большие экраны ПК */
-    .speedometer-widget { width: 140px; height: 140px; }
-    .speed-value { font-size: 3.5rem; }
-    .speed-unit { font-size: 0.75rem; }
-    
-    .time { font-size: 3.6rem; }
-    .ampm { font-size: 1.1rem; }
+    .mini-player {
+        width: 100%;
+        height: 55px;
+        margin-top: 5px;
+    }
+
+    .speedometer-widget { width: 120px; height: 120px; }
+    .speed-value { font-size: 3rem; }
+    .time { font-size: 3rem; }
     .date { font-size: 1rem; }
-
-    .weather-widget {
-        background: rgba(0, 255, 234, 0.05);
-        border: 1px solid rgba(0, 255, 234, 0.2);
-        padding: 8px 16px;
-        border-radius: 30px;
-        flex-direction: row;
-        gap: 10px;
-    }
-
+    .weather-widget { font-size: 1rem; flex-direction: row; gap: 6px; }
     .album-art { width: 200px; height: 200px; }
-    .track-info h3 { font-size: 1.4rem; }
-    .panel-title { font-size: 1.3rem; }
-    .btn-add-music { font-size: 0.9rem; padding: 8px 16px; }
+    .track-info h3 { font-size: 1.3rem; }
 }
